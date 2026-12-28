@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitación mágica 🦋</title>
+<meta property="og:title" content="¡Tienes una invitación mágica! 🧚">
+<meta property="og:description" content="Toca para abrirla">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Quicksand,sans-serif;color:#5b3a73;min-height:100vh;overflow-x:hidden;text-align:center;
+       background:linear-gradient(160deg,#fde2f3,#e5d4ff 50%,#d4f1f9) fixed}
+  h1,h2{font-family:'Great Vibes',cursive;font-weight:400;color:#9b4f96}
+  .pagina{display:none;position:relative;z-index:2;min-height:100vh;padding:32px 16px;
+          flex-direction:column;align-items:center;justify-content:center}
+  .pagina.activa{display:flex;animation:aparecer .8s ease}
+  @keyframes aparecer{from{opacity:0}to{opacity:1}}
+
+  /* ---------- Página 1: sobre cerrado ---------- */
+  #cerrado h1{font-size:2.6rem;margin-bottom:28px}
+  .sobre{position:relative;width:min(340px,90vw);aspect-ratio:3/2;border:0;cursor:pointer;
+         background:#cfa8e8;border-radius:12px;overflow:hidden;
+         box-shadow:0 18px 40px rgba(110,60,140,.3);animation:flotar 3s ease-in-out infinite}
+  .sobre span{position:absolute;inset:0}
+  .lados{background:#dcbdf0;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+  .base{background:#e8d0f7;clip-path:polygon(0 100%,50% 45%,100% 100%)}
+  .solapa{background:linear-gradient(#c493e0,#d6b0ec);clip-path:polygon(0 0,100% 0,50% 62%)}
+  .sobre .sello{inset:auto;left:50%;top:60%;transform:translate(-50%,-50%);width:68px;height:68px;
+         border-radius:50%;background:radial-gradient(#f7a8d0,#d9609f);font-size:32px;line-height:68px;
+         box-shadow:0 4px 10px rgba(0,0,0,.2)}
+  .indicacion{margin-top:28px;font-weight:700;font-size:1.1rem;animation:latir 1.6s infinite}
+  @keyframes flotar{50%{transform:translateY(-10px)}}
+  @keyframes latir{50%{opacity:.45}}
+
+  /* ---------- Página 2: sobre abierto ---------- */
+  .abierto{width:min(400px,100%);position:relative;padding-top:20px}
+  .solapa-abierta{position:absolute;left:0;right:0;bottom:149px;height:330px;background:#b881d8;
+         clip-path:polygon(50% 0,100% 100%,0 100%)}
+  .tarjeta{position:relative;z-index:2;width:80%;margin:0 auto;background:#fffafd;border-radius:20px;
+         padding:28px 20px 90px;border:2px solid #f3c6e3;box-shadow:0 10px 30px rgba(110,60,140,.25)}
+  .bolsillo{position:relative;z-index:3;height:150px;margin-top:-70px;border-radius:0 0 16px 16px;
+         background:#dcbdf0;clip-path:polygon(0 0,50% 50%,100% 0,100% 100%,0 100%)}
+  .bolsillo::after{content:"";position:absolute;inset:0;background:#e8d0f7;
+         clip-path:polygon(0 100%,50% 40%,100% 100%)}
+  .activa .tarjeta{animation:salir 1.6s cubic-bezier(.2,.8,.3,1) both}
+  @keyframes salir{from{transform:translateY(60%) scale(.85);opacity:0}}
+
+  .foto{width:200px;height:200px;border-radius:50%;object-fit:cover;margin:14px auto;display:block;
+        border:6px solid #fff;box-shadow:0 0 0 4px #e59ccb,0 0 30px #f7a8d0}
+  #nombre{font-size:3.4rem;line-height:1.1}
+  .edad{font-weight:700;font-size:1.15rem}
+  .mensaje{margin:12px 0}
+  .dato{margin:12px 0;padding:10px;background:#f8ecff;border-radius:14px;line-height:1.5}
+  .dato b{display:block}
+  a{color:#8a3d86;font-weight:700}
+
+  .botones{width:min(360px,100%);display:grid;gap:12px;margin-top:24px}
+  .btn{display:block;padding:15px;border-radius:40px;text-decoration:none;color:#fff;font-weight:700;
+       background:#1f8f4e;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+  .btn.no{background:#8e5ba8}
+  .volver{margin-top:18px;background:none;border:0;color:#6d4588;font:inherit;text-decoration:underline;cursor:pointer}
+
+  /* ---------- Mariposas y hadas ---------- */
+  #magia{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+  .volador{position:absolute;bottom:-60px;animation:volar linear infinite}
+  .volador svg{width:100%;display:block;animation:aleteo .5s ease-in-out infinite alternate}
+  .volador.hada{font-size:30px}
+  @keyframes volar{50%{transform:translate(60px,-55vh) rotate(12deg)}
+                   100%{transform:translate(-30px,-115vh) rotate(-10deg)}}
+  @keyframes aleteo{to{transform:scaleX(.45)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}#magia{display:none}}
+</style>
+</head>
+<body>
+
+<div id="magia"></div>
+
+<!-- PÁGINA 1 -->
+<section id="cerrado" class="pagina activa">
+  <h1>Tienes una invitación mágica</h1>
+  <button class="sobre" id="abrir" aria-label="Abrir invitación">
+    <span class="lados"></span><span class="base"></span><span class="solapa"></span>
+    <span class="sello">🦋</span>
+  </button>
+  <p class="indicacion">✨ Haz clic sobre la tarjeta ✨</p>
+</section>
+
+<!-- PÁGINA 2 -->
+<section id="invitacion" class="pagina">
+  <div class="abierto">
+    <div class="solapa-abierta"></div>
+    <div class="tarjeta">
+      <p>🧚 ¡Te invito a mi fiesta de hadas! 🧚</p>
+      <img class="foto" id="foto" alt="Foto del cumpleañero">
+      <h2 id="nombre"></h2>
+      <p class="edad" id="edad"></p>
+      <p class="mensaje" id="mensaje"></p>
+      <div class="dato"><b>📅 Fecha</b><span id="fecha"></span></div>
+      <div class="dato"><b>🕓 Hora</b><span id="hora"></span></div>
+      <div class="dato"><b>📍 Lugar</b><span id="lugar"></span><br>
+        <a id="mapa" target="_blank" rel="noopener">Ver en el mapa</a></div>
+    </div>
+    <div class="bolsillo"></div>
+  </div>
+
+  <div class="botones">
+    <a class="btn" id="si" target="_blank" rel="noopener">💚 Confirmar asistencia</a>
+    <a class="btn no" id="no" target="_blank" rel="noopener">💜 No podré asistir</a>
+  </div>
+  <button class="volver" id="volver">Volver al sobre</button>
+</section>
+
+<script>
+/* ============ EDITA SOLO ESTO ============ */
+const EVENTO = {
+  nombre:   "Emily Victoria",
+  edad:     "¡Cumplo 1 añito!",
+  mensaje:  "Ven a celebrar conmigo una tarde llena de magia, alas y polvo de hadas.",
+  fecha:    "Sábado 23 de enero de 2027",
+  hora:     "14:30",
+  lugar:    "Magica Aventura, Pasaje Portales",
+  mapa:     "https://maps.app.goo.gl/62tPM4ga9EawWHCD7",  // pega el enlace de Google Maps
+  foto:     "foto.jpg",        // guarda la foto junto a este archivo
+  whatsapp: "59169856309"      // código de país + número, sin "+" ni espacios
+};
+/* ========================================= */
+
+const $ = id => document.getElementById(id);
+["nombre","edad","mensaje","fecha","hora","lugar"].forEach(k => $(k).textContent = EVENTO[k]);
+$("mapa").href = EVENTO.mapa;
+
+// Si aún no existe la foto, muestra un marcador
+$("foto").onerror = function(){
+  this.onerror = null;
+  this.src = "data:image/svg+xml," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="#f3e1fb"/><text x="100" y="125" font-size="70" text-anchor="middle">🧚</text></svg>');
+};
+$("foto").src = EVENTO.foto;
+
+const wa = texto => `https://wa.me/${EVENTO.whatsapp}?text=${encodeURIComponent(texto)}`;
+$("si").href = wa(`¡Hola! 🦋 Confirmo mi asistencia al cumpleaños de ${EVENTO.nombre}. Mi nombre es: `);
+$("no").href = wa(`¡Hola! 💜 No podré asistir al cumpleaños de ${EVENTO.nombre}. Mi nombre es: `);
+
+// Navegación entre las dos páginas (funciona el botón "atrás" del celular)
+function mostrar(){
+  const abierta = location.hash === "#invitacion";
+  $("invitacion").classList.toggle("activa", abierta);
+  $("cerrado").classList.toggle("activa", !abierta);
+  scrollTo(0,0);
+}
+$("abrir").onclick = () => location.hash = "invitacion";
+$("volver").onclick = () => location.hash = "";
+addEventListener("hashchange", mostrar);
+mostrar();
+
+// Mariposas y hadas volando
+const colores = ["#f28cc4","#b48be8","#7cc8e8","#ffb38a"];
+for(let i = 0; i < 14; i++){
+  const v = document.createElement("div");
+  const hada = i % 5 === 0;
+  v.className = "volador" + (hada ? " hada" : "");
+  v.style.left = Math.random()*95 + "%";
+  v.style.animationDuration = 10 + Math.random()*10 + "s";
+  v.style.animationDelay = -Math.random()*18 + "s";
+  if(hada) v.textContent = "🧚";
+  else{
+    const c = colores[i % colores.length];
+    v.style.width = 22 + Math.random()*22 + "px";
+    v.innerHTML = `<svg viewBox="0 0 40 32" fill="${c}"><ellipse cx="11" cy="11" rx="10" ry="9"/><ellipse cx="29" cy="11" rx="10" ry="9"/><ellipse cx="13" cy="23" rx="7" ry="6"/><ellipse cx="27" cy="23" rx="7" ry="6"/><rect x="18.5" y="6" width="3" height="22" rx="1.5" fill="#5b3a73"/></svg>`;
+  }
+  $("magia").appendChild(v);
+}
+</script>
+</body>
+</html>
